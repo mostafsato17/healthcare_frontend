@@ -14,7 +14,7 @@ class SimpleDialogExample extends StatelessWidget {
                   return PaymentSuccessWidget();
                 },
               ),
-          child: Text('Show Dialog'),
+          child: Center(child: Text('Show Dialog')),
         ),
       ),
     );
