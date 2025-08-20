@@ -7,26 +7,29 @@ import 'package:good_will/view/screens/Home/Pharmacy/Pharmacy_product.dart';
 
 abstract class PharmacyController extends GetxController {
   getProducts();
+  getOnSaleProducts();
   getCoupons();
   goToPageProductDetails(ProductModel productModel);
 }
 
 class PharmacyControllerTemp extends PharmacyController {
   StatutsRequest statutsRequest = StatutsRequest.none;
-  PharmacyData pharmacyData = PharmacyData(Get.find()); 
+  PharmacyData pharmacyData = PharmacyData(Get.find());
   List products = [];
+  List productsOnSale = [];
   List coupons = [];
 
   @override
   void onInit() {
     getProducts();
     getCoupons();
+    getOnSaleProducts();
     super.onInit();
   }
 
   @override
   getProducts() async {
-    statutsRequest = StatutsRequest.loading; 
+    statutsRequest = StatutsRequest.loading;
     update();
     var response = await pharmacyData.Productdata();
     print("==========================$response");
@@ -36,6 +39,25 @@ class PharmacyControllerTemp extends PharmacyController {
         print("================ data fetch success ===============");
         products.addAll(response['products']);
         print(products.length);
+      } else {
+        statutsRequest = StatutsRequest.failure;
+      }
+    }
+    update();
+  }
+
+  @override
+  getOnSaleProducts() async {
+    statutsRequest = StatutsRequest.loading;
+    update();
+    var response = await pharmacyData.ProductOnSaledata();
+    print("==========================$response");
+    statutsRequest = handlingdata(response);
+    if (StatutsRequest.success == statutsRequest) {
+      if (StatutsRequest.success == statutsRequest && response != null) {
+        print("================ data fetch success ===============");
+        productsOnSale.addAll(response['products']);
+        print(productsOnSale.length);
       } else {
         statutsRequest = StatutsRequest.failure;
       }

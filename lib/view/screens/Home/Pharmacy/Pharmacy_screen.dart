@@ -5,7 +5,6 @@ import 'package:good_will/Core/Constant/Dimensions.dart';
 import 'package:good_will/Core/Constant/appcolor.dart';
 import 'package:good_will/Core/Shared/appbar_with_name.dart';
 import 'package:good_will/Data/Model/product_model.dart';
-import 'package:good_will/view/screens/Home/Secend/home_screen.dart';
 import 'package:good_will/view/widgets/Pharmacy_widgets/screen_order_quickly_widget.dart';
 import 'package:good_will/view/widgets/Pharmacy_widgets/screen_product_card_widget.dart';
 import 'package:good_will/view/widgets/search_bar_widget.dart';
@@ -19,7 +18,7 @@ class PharmacyScreen extends StatelessWidget {
     TextEditingController? searchcontroller;
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppbarWithName(name: 'Pharmacy'),
+      appBar: AppbarWithName(name: 'Pharmacy', isCheckout: true),
       body: Column(
         children: [
           Padding(
@@ -102,10 +101,9 @@ class PharmacyScreen extends StatelessWidget {
             child: GetBuilder<PharmacyControllerTemp>(
               builder: (controller) {
                 int displayCount =
-                    controller.products.length > 5
+                    controller.productsOnSale.length > 5
                         ? 6
-                        : controller.products.length;
-                // 5;
+                        : controller.productsOnSale.length;
                 return ListView.separated(
                   separatorBuilder: (context, index) => SizedBox(width: 20),
                   scrollDirection: Axis.horizontal,
@@ -114,7 +112,7 @@ class PharmacyScreen extends StatelessWidget {
                     if (i < 5) {
                       return ScreenOnSaleProductCardWidget(
                         productModel: ProductModel.fromJson(
-                          controller.products[i],
+                          controller.productsOnSale[i],
                         ),
                       );
                     } else {

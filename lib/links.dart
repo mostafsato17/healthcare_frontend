@@ -42,6 +42,7 @@ class applinks {
   // pharmacy routes
   // static const String addProduct = '$baseUrl/product/addProduct';
   static const String getAllProducts = '$baseUrl/product/getAllProducts';
+  static const String getOnSaleProducts = '$baseUrl/product/getOnSaleProducts';
   // static const String addCoupon = '$baseUrl/coupon/addCoupon';
   static const String getCoupon = '$baseUrl/coupon/getCoupon';
 

@@ -67,7 +67,7 @@ class ScreenPopularProductCardWidget extends GetView<PharmacyControllerTemp> {
           ],
         ),
       ),
-    );
+    ); 
   }
 }
 

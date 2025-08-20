@@ -11,7 +11,7 @@ class PharmacyProduct extends StatelessWidget {
   Widget build(BuildContext context) {
     Get.put(ProductControllertemp());
     return Scaffold(
-      appBar: AppbarWithName(name: 'Pharmacy'),
+      appBar: AppbarWithName(name: 'Pharmacy',isCheckout: true,),
       body: Padding(
         padding: const EdgeInsets.all(30),
         child: GetBuilder<ProductControllertemp>(
@@ -81,7 +81,7 @@ class PharmacyProduct extends StatelessWidget {
                     ),
                     Spacer(),
                     Text(
-                      "\$${controller.productModel.productPrice}",
+                      "\$${controller.productModel.productNewPrice}",
                       style: TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.w900,
@@ -109,8 +109,8 @@ class PharmacyProduct extends StatelessWidget {
                     ),
                   ],
                 ),
-                SizedBox(height: 42),
-
+                // SizedBox(height: 42),
+                Spacer(),
                 Container(
                   width: double.infinity,
                   child: ElevatedButton(

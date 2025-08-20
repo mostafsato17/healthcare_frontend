@@ -35,8 +35,8 @@ class HealthcareApp extends StatelessWidget {
     return GetMaterialApp(
       title: 'Healthcare App',
       theme: ThemeData(scaffoldBackgroundColor: Colors.white),
-      // getPages: getroutes,
-      home: PharmacyScreen(),
+      getPages: getroutes,
+      // home: PharmacyScreen(),
       debugShowCheckedModeBanner: false,
     );
   }

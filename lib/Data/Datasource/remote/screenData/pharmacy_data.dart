@@ -9,10 +9,15 @@ class PharmacyData extends GetxController {
     var response = await crud.getData(applinks.getCoupon);
     // return response.fold((l) => l, (r) => r);
     return response;
-  }
+  } 
 
   Productdata() async { 
     var response = await crud.getData(applinks.getAllProducts);
+    // return response.fold((l) => l, (r) => r);
+    return response;
+  }
+  ProductOnSaledata() async { 
+    var response = await crud.getData(applinks.getOnSaleProducts);
     // return response.fold((l) => l, (r) => r);
     return response;
   }
