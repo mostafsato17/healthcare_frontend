@@ -10,7 +10,7 @@ class HomeArticleData extends GetxController {
     // return response.fold((l) => l, (r) => r);
     return response;
   }
-
+ 
   searchdata(String search) async {
     var response = await crud.postData(applinks.searching, {"search": search});
     // return response.fold((l) => l, (r) => r);

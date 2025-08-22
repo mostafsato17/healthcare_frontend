@@ -24,6 +24,7 @@ class applinks {
 
   // Article routes
   static const String addArticle = '$baseUrl/article/addArticle'; 
+  // static const String getAllArticles = '$baseUrl/article/getArticle';
   static const String getAllArticles = '$baseUrl/article/getArticle';
   static const String showArticlesFavorites = '$baseUrl/article/favoriteArticles';
 
@@ -32,6 +33,13 @@ class applinks {
   static const String removeFavorite = '$baseUrl/favorite/removeFavorite';
   static const String getFavorites = '$baseUrl/favorite/getFavorite';
   static const String checkFavorite = '$baseUrl/favorite/checkFavorite';
+
+
+
+  // Cart routes
+  static const String addCart = '$baseUrl/cart/addCart'; 
+  static const String removeCart = '$baseUrl/cart/removeCart';
+  static const String getCart = '$baseUrl/cart/getCart';
 
   // search routes
  

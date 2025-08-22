@@ -142,7 +142,7 @@ class HomePage extends StatelessWidget {
                             },
                             hint: 'Search doctor, drugs, articles...',
                           );
-                        },
+                        }, 
                       ),
                       GetBuilder<HomeArticleControllerTemp>(
                         builder: (controller) {

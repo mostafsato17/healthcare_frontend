@@ -26,7 +26,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initservice();
   Get.put(Crud());
-  runApp(HealthcareApp());
+  runApp(HealthcareApp()); 
 }
 
 class HealthcareApp extends StatelessWidget {

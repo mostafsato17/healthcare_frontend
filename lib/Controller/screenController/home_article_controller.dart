@@ -15,7 +15,7 @@ abstract class HomeArticleController extends GetxController {
   goToPharmacy();
   goToAmbulance();
   getData();
-}
+} 
 
 class HomeArticleControllerTemp extends HomeArticleController {
   StatutsRequest statutsRequest = StatutsRequest.none;
