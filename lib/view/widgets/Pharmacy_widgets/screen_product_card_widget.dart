@@ -6,9 +6,12 @@ import 'package:good_will/Data/Model/product_model.dart';
 
 class ScreenPopularProductCardWidget extends GetView<PharmacyControllerTemp> {
   final ProductModel productModel;
-
-  const ScreenPopularProductCardWidget({Key? key, required this.productModel})
-    : super(key: key);
+  final Function()? onTap;
+  const ScreenPopularProductCardWidget({
+    Key? key,
+    required this.productModel,
+    this.onTap,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -37,6 +40,8 @@ class ScreenPopularProductCardWidget extends GetView<PharmacyControllerTemp> {
             Text(
               productModel.productName!,
               style: TextStyle(fontWeight: FontWeight.w800),
+              overflow: TextOverflow.fade,
+              maxLines: 2,
             ),
             Text(
               "${productModel.productQuantity} ${productModel.productMlOrPcs == 1 ? "ml" : 'pcs'}",
@@ -51,15 +56,18 @@ class ScreenPopularProductCardWidget extends GetView<PharmacyControllerTemp> {
                 ),
 
                 Spacer(),
-                Container(
-                  height: 18,
-                  width: 18,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(2.5),
-                    color: Color(0xff407CE2),
-                  ),
-                  child: Center(
-                    child: Icon(Icons.add, color: Colors.white, size: 15),
+                GestureDetector(
+                  onTap: onTap,
+                  child: Container(
+                    height: 18,
+                    width: 18,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(2.5),
+                      color: Color(0xff407CE2),
+                    ),
+                    child: Center(
+                      child: Icon(Icons.add, color: Colors.white, size: 15),
+                    ),
                   ),
                 ),
               ],
@@ -67,15 +75,18 @@ class ScreenPopularProductCardWidget extends GetView<PharmacyControllerTemp> {
           ],
         ),
       ),
-    ); 
+    );
   }
 }
 
 class ScreenOnSaleProductCardWidget extends GetView<PharmacyControllerTemp> {
   final ProductModel productModel;
-
-  const ScreenOnSaleProductCardWidget({Key? key, required this.productModel})
-    : super(key: key);
+  final Function()? onTap;
+  const ScreenOnSaleProductCardWidget({
+    Key? key,
+    required this.productModel,
+    this.onTap,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -104,6 +115,8 @@ class ScreenOnSaleProductCardWidget extends GetView<PharmacyControllerTemp> {
             Text(
               productModel.productName!,
               style: TextStyle(fontWeight: FontWeight.w800),
+              maxLines: 2,
+              overflow: TextOverflow.fade,
             ),
             Text(
               "${productModel.productQuantity} ${productModel.productMlOrPcs == 1 ? "ml" : 'pcs'}",
@@ -131,15 +144,18 @@ class ScreenOnSaleProductCardWidget extends GetView<PharmacyControllerTemp> {
                   ),
 
                 Spacer(),
-                Container(
-                  height: 18,
-                  width: 18,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(2.5),
-                    color: Color(0xff407CE2),
-                  ),
-                  child: Center(
-                    child: Icon(Icons.add, color: Colors.white, size: 15),
+                GestureDetector(
+                  onTap: onTap,
+                  child: Container(
+                    height: 18,
+                    width: 18,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(2.5),
+                      color: Color(0xff407CE2),
+                    ),
+                    child: Center(
+                      child: Icon(Icons.add, color: Colors.white, size: 15),
+                    ),
                   ),
                 ),
               ],

@@ -23,7 +23,7 @@ class ScreenOrderQuicklyWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               Text(
-                "Order quickly with\nPrescription",
+                "Order quickly with\nprescription",
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
               Container(

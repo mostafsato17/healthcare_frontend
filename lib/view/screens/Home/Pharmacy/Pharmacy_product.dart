@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:good_will/Controller/screenController/product_controller.dart';
 import 'package:good_will/Core/Constant/appcolor.dart';
 import 'package:good_will/Core/Shared/appbar_with_name.dart';
-
+ 
 class PharmacyProduct extends StatelessWidget {
   const PharmacyProduct({super.key});
 

@@ -5,16 +5,16 @@ class applinks {
   // static const String baseUrl = "http://localhost:8000/api";
   // static const String baseUrl = "http://127.0.0.1:8000/api";
 
-  // photo link 
+  // photo link
 
-  static const String baseImageUrl = "http://10.0.2.2:8000/storage/"; 
+  static const String baseImageUrl = "http://10.0.2.2:8000/storage/";
 
   // User routes
   static const String userLogin = '$baseUrl/user/login';
   static const String userRegister = '$baseUrl/user/register';
   static const String getAllUsers = '$baseUrl/user/getUsers';
   static const String getUserDetails = '$baseUrl/user/getUserDeatils';
-  static const String updateUserData = '$baseUrl/user/update'; 
+  static const String updateUserData = '$baseUrl/user/update';
   static const String updateUserName = '$baseUrl/user/changeName';
 
   // Doctor routes
@@ -23,10 +23,11 @@ class applinks {
   static const String getDoctorDetails = '$baseUrl/doctor/getDoctorDeatils';
 
   // Article routes
-  static const String addArticle = '$baseUrl/article/addArticle'; 
+  static const String addArticle = '$baseUrl/article/addArticle';
   // static const String getAllArticles = '$baseUrl/article/getArticle';
   static const String getAllArticles = '$baseUrl/article/getArticle';
-  static const String showArticlesFavorites = '$baseUrl/article/favoriteArticles';
+  static const String showArticlesFavorites =
+      '$baseUrl/article/favoriteArticles';
 
   // Favorite routes
   static const String addFavorite = '$baseUrl/favorite/addFavorite';
@@ -34,26 +35,26 @@ class applinks {
   static const String getFavorites = '$baseUrl/favorite/getFavorite';
   static const String checkFavorite = '$baseUrl/favorite/checkFavorite';
 
-
-
   // Cart routes
-  static const String addCart = '$baseUrl/cart/addCart'; 
+  static const String addCart = '$baseUrl/cart/addCart';
   static const String removeCart = '$baseUrl/cart/removeCart';
   static const String getCart = '$baseUrl/cart/getCart';
+  static const String checkoutCart = '$baseUrl/cart/checkoutCart';
+  static const String garbageIcon = '$baseUrl/cart/garbageIcon';
 
   // search routes
- 
+
   static const String searching = '$baseUrl/search/search';
-
-
+  static const String productSearch = '$baseUrl/search/productsSearch'; 
 
   // pharmacy routes
   // static const String addProduct = '$baseUrl/product/addProduct';
   static const String getAllProducts = '$baseUrl/product/getAllProducts';
+  static const String getSaleProducts = '$baseUrl/product/getSaleProducts';
   static const String getOnSaleProducts = '$baseUrl/product/getOnSaleProducts';
   // static const String addCoupon = '$baseUrl/coupon/addCoupon';
   static const String getCoupon = '$baseUrl/coupon/getCoupon';
-
+  static const String findCoupon = '$baseUrl/coupon/findCoupon';
 
   /// not works =================================
   // static const String test3 =

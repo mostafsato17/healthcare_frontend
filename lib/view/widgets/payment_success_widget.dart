@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:good_will/Core/Constant/appcolor.dart';
 
 class PaymentSuccessWidget extends StatelessWidget {
   const PaymentSuccessWidget({super.key});
@@ -18,7 +19,7 @@ class PaymentSuccessWidget extends StatelessWidget {
               color: Colors.blue[50],
               shape: BoxShape.circle,
             ),
-            child: Icon(Icons.check, color: Colors.blue, size: 40),
+            child: Icon(Icons.check, color: Appcolor.Blue, size: 40),
           ),
 
           SizedBox(height: 24),
@@ -45,7 +46,7 @@ class PaymentSuccessWidget extends StatelessWidget {
                 Navigator.of(context).pop();
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.blue,
+                backgroundColor: Appcolor.Blue,
                 padding: EdgeInsets.symmetric(vertical: 16),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(25),

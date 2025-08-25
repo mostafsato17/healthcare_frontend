@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:good_will/Controller/screenController/doctor_details_controller.dart';
 import 'package:good_will/Controller/screenController/favorite_controller.dart';
 import 'package:good_will/Controller/screenController/home_article_controller.dart';
-import 'package:good_will/Core/Constant/Dimensions.dart';
 import 'package:good_will/Core/Shared/appbar_with_name.dart';
 import 'package:good_will/view/screens/Home/Secend/doctor_detail_screen.dart';
 import 'package:good_will/view/widgets/articale_card_widget.dart';
@@ -28,7 +27,10 @@ class Searchpage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              const Align(alignment: Alignment.center, child: Text("Doctors")),
+              const Align(
+                alignment: Alignment.center,
+                child: Text("Doctors"),
+              ), //la
               const SizedBox(height: 20),
 
               /// Doctors List

@@ -2,7 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:good_will/view/widgets/payment_success_widget.dart';
 
 class MycartFinalTotanCheckoutWidget extends StatelessWidget {
-  const MycartFinalTotanCheckoutWidget({super.key});
+  final String price;
+  final void Function()? onPressed;
+  const MycartFinalTotanCheckoutWidget({
+    super.key,
+    required this.price,
+    this.onPressed,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -14,7 +20,7 @@ class MycartFinalTotanCheckoutWidget extends StatelessWidget {
           children: [
             Text("Total", style: TextStyle(color: Color(0xff7A7979))),
             Text(
-              "\$ 28.98",
+              "\$ $price",
               style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
             ),
           ],
@@ -24,13 +30,16 @@ class MycartFinalTotanCheckoutWidget extends StatelessWidget {
           height: 51,
           width: 136,
           child: ElevatedButton(
-            onPressed:
-                () => showDialog(
-                  context: context,
-                  builder: (BuildContext context) {
-                    return PaymentSuccessWidget();
-                  },
-                ),
+            // onPressed: () {
+            //   onPressed;
+            //   showDialog(
+            //     context: context,
+            //     builder: (BuildContext context) {
+            //       return PaymentSuccessWidget();
+            //     },
+            //   );
+            // },
+            onPressed: onPressed,
             style: ElevatedButton.styleFrom(
               backgroundColor: Color(0xff407CE2),
               padding: EdgeInsets.symmetric(vertical: 16),

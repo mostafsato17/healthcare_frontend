@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:good_will/Core/Constant/appcolor.dart';
 
 class DoctorDeatilsDaysWidget extends StatelessWidget {
   const DoctorDeatilsDaysWidget({super.key});
@@ -42,7 +43,7 @@ class DateCard extends StatelessWidget {
       height: 70,
       margin: EdgeInsets.only(right: 12),
       decoration: BoxDecoration(
-        color: isSelected ? Colors.blue[600] : Colors.grey[50],
+        color: isSelected ? Appcolor.Blue : Colors.grey[50],
         borderRadius: BorderRadius.circular(12),
         border: isSelected ? null : Border.all(color: Colors.grey[300]!),
       ),

@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:good_will/Controller/screenController/cart_controller.dart';
 import 'package:good_will/Controller/screenController/pharmacy_controller.dart';
 import 'package:good_will/Core/Constant/Dimensions.dart';
 import 'package:good_will/Core/Constant/appcolor.dart';
 import 'package:good_will/Core/Shared/appbar_with_name.dart';
 import 'package:good_will/Data/Model/product_model.dart';
+import 'package:good_will/view/screens/Home/Pharmacy/all_onsale_products_screen.dart';
+import 'package:good_will/view/screens/Home/Pharmacy/all_products_screen.dart';
 import 'package:good_will/view/widgets/Pharmacy_widgets/screen_order_quickly_widget.dart';
 import 'package:good_will/view/widgets/Pharmacy_widgets/screen_product_card_widget.dart';
+import 'package:good_will/view/widgets/Pharmacy_widgets/see_more_widget.dart';
 import 'package:good_will/view/widgets/search_bar_widget.dart';
 
 class PharmacyScreen extends StatelessWidget {
@@ -15,20 +19,28 @@ class PharmacyScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Get.put(PharmacyControllerTemp());
-    TextEditingController? searchcontroller;
+    CartControllerTemp cartController = Get.put(CartControllerTemp());
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppbarWithName(name: 'Pharmacy', isCheckout: true),
       body: Column(
         children: [
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 30, vertical: 10),
-            child: RoundedTextField(
-              controller: searchcontroller,
-              onChanged: (val) {},
-              onSubmitted: (val) {},
-              hint: 'Search drugs, category...',
-            ),
+          GetBuilder<PharmacyControllerTemp>(
+            builder: (controller) {
+              return Padding(
+                padding: EdgeInsets.symmetric(horizontal: 30, vertical: 10),
+                child: RoundedTextField(
+                  controller: controller.searchcontroller,
+                  onChanged: (val) {
+                    controller.checkchange(val);
+                  },
+                  onSubmitted: (val) {
+                    controller.onSearch();
+                  },
+                  hint: 'Search drugs, category...',
+                ),
+              );
+            },
           ),
           ScreenOrderQuicklyWidget(),
           SizedBox(height: 20),
@@ -42,6 +54,7 @@ class PharmacyScreen extends StatelessWidget {
                 ),
                 Spacer(),
                 GestureDetector(
+                  onTap: () => Get.to(AllProductsScreen()),
                   child: Text(
                     'See all',
                     style: TextStyle(color: Color(0xff407CE2), fontSize: 12),
@@ -58,16 +71,30 @@ class PharmacyScreen extends StatelessWidget {
             height: 165,
             child: GetBuilder<PharmacyControllerTemp>(
               builder: (controller) {
+                int displayCount =
+                    controller.products.length > 5
+                        ? 6
+                        : controller.products.length;
                 return ListView.separated(
                   separatorBuilder: (context, index) => SizedBox(width: 20),
                   scrollDirection: Axis.horizontal,
-                  itemCount: controller.coupons.length,
+                  itemCount: displayCount, 
                   itemBuilder: (context, i) {
-                    return ScreenPopularProductCardWidget(
-                      productModel: ProductModel.fromJson(
-                        controller.products[i],
-                      ),
-                    );
+                    if (i < 5) {
+                      return ScreenPopularProductCardWidget(
+                        productModel: ProductModel.fromJson(
+                          controller.products[i],
+                        ),
+                        onTap:
+                            () => cartController.addCart(
+                              controller.products[i]['id'].toString(),
+                            ),
+                      );
+                    } else {
+                      return SeeMoreWidget(
+                        onTap: () => controller.goToSeeMorePopularProducts(),
+                      );
+                    }
                   },
                 );
               },
@@ -85,6 +112,7 @@ class PharmacyScreen extends StatelessWidget {
                 ),
                 Spacer(),
                 GestureDetector(
+                  onTap: () => Get.to(AllOnSaleProductsScreen()),
                   child: Text(
                     'See all',
                     style: TextStyle(color: Color(0xff407CE2), fontSize: 12),
@@ -114,41 +142,14 @@ class PharmacyScreen extends StatelessWidget {
                         productModel: ProductModel.fromJson(
                           controller.productsOnSale[i],
                         ),
+                        onTap:
+                            () => cartController.addCart(
+                              controller.productsOnSale[i]['id'].toString(),
+                            ),
                       );
                     } else {
-                      return Container(
-                        width: 120,
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          border: Border.all(color: Color(0xffE8EFFC)),
-                          borderRadius: BorderRadius.circular(15),
-                        ),
-                        child: Center(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: [
-                              Container(
-                                height: 60,
-                                width: 60,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(50),
-                                  color: Appcolor.IightBlue,
-                                ),
-                                child: Align(
-                                  alignment: Alignment.center,
-                                  child: Icon(Icons.add),
-                                ),
-                              ),
-                              Text(
-                                "See More",
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
+                      return SeeMoreWidget(
+                        onTap: () => controller.goToSeeMoreOnSaleProducts(),
                       );
                     }
                   },

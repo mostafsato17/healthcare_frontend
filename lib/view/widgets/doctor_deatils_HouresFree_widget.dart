@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:good_will/Core/Constant/appcolor.dart';
 
 class DoctorDeatilsHouresfreeWidget extends StatelessWidget {
   const DoctorDeatilsHouresfreeWidget({super.key});
@@ -35,7 +36,7 @@ class TimeSlot extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
-        color: isSelected ? Colors.blue[600] : Colors.grey[50],
+        color: isSelected ? Appcolor.Blue : Colors.grey[50],
         borderRadius: BorderRadius.circular(8),
         border: isSelected ? null : Border.all(color: Colors.grey[300]!),
       ),

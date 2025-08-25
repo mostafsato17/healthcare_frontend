@@ -10,12 +10,12 @@ import 'package:good_will/view/screens/Home/Secend/searchPage.dart';
 import 'package:good_will/view/screens/Home/Secend/top_doctors_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-abstract class HomeArticleController extends GetxController {
+abstract class HomeArticleController extends GetxController { 
   goToTopDoctor();
   goToPharmacy();
   goToAmbulance();
   getData();
-} 
+}
 
 class HomeArticleControllerTemp extends HomeArticleController {
   StatutsRequest statutsRequest = StatutsRequest.none;
@@ -24,7 +24,7 @@ class HomeArticleControllerTemp extends HomeArticleController {
   List<ArticleModel> articels = [];
   List articelsResponse = [];
   List searchArticals = [];
-  List searchDoctors = []; //dr
+  List searchDoctors = [];
   String userName = '';
   String image = '';
   bool isSearch = false;
@@ -33,7 +33,6 @@ class HomeArticleControllerTemp extends HomeArticleController {
   void onInit() async {
     final prefs = await SharedPreferences.getInstance();
     image = prefs.getString("photo")!;
-    // checkArticlesdata();
     print('------------------------http://10.0.2.2:8000/storage/$image');
     userName =
         await prefs.getString("username")![0].toUpperCase() +
@@ -45,12 +44,11 @@ class HomeArticleControllerTemp extends HomeArticleController {
 
   @override
   getData() async {
-    // final prefs = await SharedPreferences.getInstance();
     statutsRequest = StatutsRequest.loading;
     update();
     var response = await homeData.Postdata();
     print("==========================$response");
-    statutsRequest = handlingdata(response); //////////////// changes |
+    statutsRequest = handlingdata(response);
     if (StatutsRequest.success == statutsRequest) {
       if (response != null) {
         print("================ data fetch success ===============");
@@ -85,7 +83,7 @@ class HomeArticleControllerTemp extends HomeArticleController {
 
   checkchange(val) {
     if (val == "") {
-      statutsRequest = StatutsRequest.none;
+      statutsRequest = StatutsRequest.none; 
       isSearch = false;
     }
     update();
@@ -97,7 +95,7 @@ class HomeArticleControllerTemp extends HomeArticleController {
     getSearchdata();
 
     searchcontroller?.clear();
-    update(); //dr
+    update();
   }
 
   getSearchdata() async {
@@ -111,7 +109,6 @@ class HomeArticleControllerTemp extends HomeArticleController {
         searchDoctors = response['doctors'];
         print('SEARCH *************** $searchArticals');
         print('SEARCH *************** $searchDoctors');
-        // bookdata.addAll(responsedata.map((e) => BookModel.fromJson(e)));
       } else {
         statutsRequest = StatutsRequest.failure;
       }

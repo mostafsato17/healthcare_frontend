@@ -10,6 +10,7 @@ import 'package:good_will/view/screens/Home/Main/home_page.dart';
 import 'package:good_will/view/screens/Home/Pharmacy/Check_out.dart';
 import 'package:good_will/view/screens/Home/Pharmacy/Pharmacy_product.dart';
 import 'package:good_will/view/screens/Home/Pharmacy/Pharmacy_screen.dart';
+import 'package:good_will/view/screens/Home/Pharmacy/all_products_screen.dart';
 import 'package:good_will/view/screens/Home/Secend/ambilance_screen.dart';
 import 'package:good_will/view/screens/onboarding/introdection.dart';
 import 'package:good_will/view/widgets/home_widgets/bottomappbar_widget.dart';
@@ -26,7 +27,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initservice();
   Get.put(Crud());
-  runApp(HealthcareApp()); 
+  runApp(HealthcareApp());
 }
 
 class HealthcareApp extends StatelessWidget {
@@ -34,9 +35,12 @@ class HealthcareApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       title: 'Healthcare App',
-      theme: ThemeData(scaffoldBackgroundColor: Colors.white),
+      theme: ThemeData(
+        scaffoldBackgroundColor: Colors.white,
+        fontFamily: "Poppins",
+      ),
       getPages: getroutes,
-      // home: PharmacyScreen(),
+      // home: AllProductsScreen(),
       debugShowCheckedModeBanner: false,
     );
   }

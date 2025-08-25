@@ -2,19 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:good_will/Controller/screenController/doctor_details_controller.dart';
 import 'package:good_will/Core/Class/StatutsRequest.dart';
+import 'package:good_will/Core/Constant/appcolor.dart';
 import 'package:good_will/Core/Shared/appbar_with_name.dart';
 import 'package:good_will/view/screens/Home/Secend/top_doctors_screen.dart';
 import 'package:good_will/view/widgets/doctor_deatils_HouresFree_widget.dart';
 import 'package:good_will/view/widgets/doctor_deatils_days_widget.dart';
 
 class DoctorDetailScreen extends StatelessWidget {
-  const DoctorDetailScreen({Key? key,});
+  const DoctorDetailScreen({Key? key});
   @override
   Widget build(BuildContext context) {
     Get.put(DoctorDetailsControllerTemp());
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppbarWithName(name: 'Doctor Detail',),
+      appBar: AppbarWithName(name: 'Doctor Detail'),
 
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 30),
@@ -73,17 +74,13 @@ class DoctorDetailScreen extends StatelessWidget {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                             children: [
-                              Icon(
-                                Icons.star,
-                                color: Color(0xff407ce2),
-                                size: 15,
-                              ),
+                              Icon(Icons.star, color: Appcolor.Blue, size: 15),
                               Text(
                                 controller.doctorDetails[0]['rating']
                                     .toString(),
 
                                 style: TextStyle(
-                                  color: Color(0xff407ce2),
+                                  color: Appcolor.Blue,
                                   fontWeight: FontWeight.bold,
                                   fontSize: 12,
                                 ),
@@ -134,19 +131,19 @@ class DoctorDetailScreen extends StatelessWidget {
                   'Read more',
                   style: TextStyle(
                     fontSize: 14,
-                    color: Colors.blue[600],
+                    color: Appcolor.Blue,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
                 DoctorDeatilsDaysWidget(),
                 DoctorDeatilsHouresfreeWidget(),
                 SizedBox(height: 35),
-                Container( 
+                Container(
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: () {},
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.blue[600],
+                      backgroundColor: Appcolor.Blue,
                       padding: EdgeInsets.symmetric(vertical: 16),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),

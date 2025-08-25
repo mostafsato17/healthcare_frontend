@@ -23,8 +23,32 @@ class CartData extends GetxController {
     return response;
   }
 
-  getCart() async {
-    var response = await crud.getData(applinks.getCart);
+  garbageIcon(String userid, String productId) async {
+    var response = await crud.postData(applinks.garbageIcon, {
+      "user_id": userid,
+      "product_id": productId,
+    });
+    // return response.fold((l) => l, (r) => r);
+    return response;
+  }
+
+  getCart(String userid) async {
+    var response = await crud.postData(applinks.getCart, {"user_id": userid});
+    return response;
+  }
+
+  checkoutCart(
+    String userId,
+    String orderPrice,
+    String orderCoupon,
+    String orderPriceTotal,
+  ) async {
+    var response = await crud.postData(applinks.checkoutCart, {
+      "user_id": userId,
+      "orderPrice": orderPrice,
+      "orderCoupon": orderCoupon,
+      "orderPriceTotal": orderPriceTotal,
+    });
     return response;
   }
 }
