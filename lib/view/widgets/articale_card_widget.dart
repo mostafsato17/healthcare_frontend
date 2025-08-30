@@ -15,7 +15,8 @@ class ArticaleCardWidget extends StatelessWidget {
     required this.title,
     required this.date,
     // required this.articalId,
-    required this.image, required this.icon,
+    required this.image,
+    required this.icon,
   });
 
   @override
@@ -29,18 +30,30 @@ class ArticaleCardWidget extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: Colors.grey.shade300),
       ),
-      child: Expanded(
+      child: Expanded( 
         child: Row(
           children: [
             SizedBox(width: 10),
             ClipRRect(
               borderRadius: BorderRadius.circular(10),
-              child: Image.asset(
-                'assets/images/5b69b8e2b7ae340f2b71022f77a55de8.jpg',
-                // 'http://10.0.2.2:8000/storage/$image',
+              child: Image.network(
+                'http://10.0.2.2:8000/storage/$image',
                 width: 55,
                 height: 53,
                 fit: BoxFit.cover,
+                loadingBuilder: (context, child, loadingProgress) {
+                  if (loadingProgress == null) return child;
+                  return SizedBox(
+                    width: 55,
+                    height: 53,
+                    child: Center(
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
+                  );
+                },
+                errorBuilder: (context, error, stackTrace) {
+                  return Icon(Icons.broken_image, size: 55);
+                },
               ),
             ),
             SizedBox(width: 20),
@@ -67,7 +80,7 @@ class ArticaleCardWidget extends StatelessWidget {
               ],
             ),
             Spacer(),
-           icon,
+            icon,
             SizedBox(width: 10),
           ],
         ),

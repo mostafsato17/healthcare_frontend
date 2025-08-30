@@ -1,28 +1,28 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:good_will/Core/Constant/Dimensions.dart';
-import 'package:lottie/lottie.dart';
+import 'dart:async';
 
-class ScrollableWithBackground extends StatelessWidget {
+import 'package:flutter/material.dart';
+import 'package:good_will/Core/Shared/appbar_with_name.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+
+class Test2 extends StatefulWidget {
+  const Test2({super.key});
+
+  @override
+  State<Test2> createState() => _Test2State();
+}
+
+class _Test2State extends State<Test2> {
+  final Completer<GoogleMapController> _controller = Completer();
+  static const LatLng sourceLocation = LatLng(37.33500926, -122.03272188);
+  static const LatLng destination = LatLng(37.33429383, -122.06600055);
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 40),
-        child: Column(
-          children: [
-            Container(
-              margin: EdgeInsets.only(top: 65, bottom: 20),
-              height: 131,
-              width: GetWidth,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
-                color: Color(0xffdbe6f9),
-              ),
-            ),
-            Center(child: Lottie.asset('assets/lotties/X3aJMfDAkr.json')),
-            SvgPicture.asset('assets/images/Home_blue.svg'),
-          ],
+      appBar: AppbarWithName(name: "Test"),
+      body: GoogleMap(
+        initialCameraPosition: CameraPosition(
+          target: sourceLocation,
+          zoom: 14.5,
         ),
       ),
     );

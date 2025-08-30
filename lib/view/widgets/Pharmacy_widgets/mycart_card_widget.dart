@@ -155,6 +155,7 @@ class MycartCardWidget extends StatelessWidget {
   final String quantity;
   final String price;
   final String cart_quantity;
+  final String image;
   final Function()? add;
   final void Function()? remove;
   final void Function()? garbage;
@@ -167,6 +168,7 @@ class MycartCardWidget extends StatelessWidget {
     this.remove,
     this.add,
     this.garbage,
+    required this.image,
   });
 
   @override
@@ -183,7 +185,8 @@ class MycartCardWidget extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Image.asset('assets/images/ef58faa9a71e47e02e217bca7aa11595.png'),
+          Image.network(image),
+          // Image.asset('assets/images/ef58faa9a71e47e02e217bca7aa11595.png'),
           SizedBox(width: 20),
           Expanded(
             child: Column(

@@ -48,6 +48,9 @@ dependencies:
   flutter_map: ^8.2.1
   location: ^8.0.1
   latlong2: ^0.9.1
+  toastification: ^3.0.3
+  flutter_polyline_points: ^3.0.1
+  google_maps_flutter: ^2.12.3
 
 dev_dependencies:
   flutter_test:

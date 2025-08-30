@@ -18,7 +18,7 @@ class PharmacyData extends GetxController {
   }
 
   ProductOnSaledata() async {
-    var response = await crud.getData(applinks.getOnSaleProducts); 
+    var response = await crud.getData(applinks.getOnSaleProducts);
     // return response.fold((l) => l, (r) => r);
     return response;
   }
@@ -33,6 +33,12 @@ class PharmacyData extends GetxController {
     var response = await crud.postData(applinks.productSearch, {
       "search": search,
     });
+    // return response.fold((l) => l, (r) => r);
+    return response;
+  }
+
+  favoriteProductdata(String id) async {
+    var response = await crud.postData(applinks.favoriteProduct, {"id": id});
     // return response.fold((l) => l, (r) => r);
     return response;
   }

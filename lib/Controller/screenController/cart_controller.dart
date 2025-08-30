@@ -1,10 +1,12 @@
-import 'package:flutter/material.dart';
+// import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:good_will/Core/Class/StatutsRequest.dart';
 import 'package:good_will/Core/Functions/handlingdata.dart';
 import 'package:good_will/Data/Datasource/remote/screenData/cart_data.dart';
 import 'package:good_will/Data/Datasource/remote/screenData/coupon_data.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:toastification/toastification.dart';
+import 'package:good_will/Core/Functions/toast_helper.dart';
 
 abstract class CartController extends GetxController {
   calculateTotal(List cartCal);
@@ -56,7 +58,11 @@ class CartControllerTemp extends CartController {
     statutsRequest = handlingdata(response);
     if (StatutsRequest.success == statutsRequest) {
       if (response['status'] == "success") {
-        Get.rawSnackbar(title: "Cart", message: "Added to Cart !");
+        showAppToast(
+          title: "Cart",
+          message: "Added to Cart !",
+          type: ToastificationType.success,
+        );
         await getCartData();
       } else {
         print('Failed');
@@ -75,7 +81,11 @@ class CartControllerTemp extends CartController {
     statutsRequest = handlingdata(response);
     if (StatutsRequest.success == statutsRequest) {
       if (response['status'] == "success") {
-        Get.rawSnackbar(title: "Cart", message: "Removed from Cart !");
+        showAppToast(
+          title: "Cart",
+          message: "Removed from Cart !",
+          type: ToastificationType.info,
+        );
         await getCartData();
       } else {
         print('Failed');
@@ -94,7 +104,11 @@ class CartControllerTemp extends CartController {
     statutsRequest = handlingdata(response);
     if (StatutsRequest.success == statutsRequest) {
       if (response['status'] == "success") {
-        Get.rawSnackbar(title: "Cart", message: "Removed from Cart !");
+        showAppToast(
+          title: "Cart",
+          message: "Removed from Cart !",
+          type: ToastificationType.info,
+        );
         await getCartData();
       } else {
         print('Failed');
@@ -118,7 +132,11 @@ class CartControllerTemp extends CartController {
     statutsRequest = handlingdata(response);
     if (StatutsRequest.success == statutsRequest) {
       if (response['status'] == "success") {
-        Get.rawSnackbar(title: "Cart", message: "Checkout success !");
+        showAppToast(
+          title: "Cart",
+          message: "Checkout success !",
+          type: ToastificationType.success,
+        );
         await getCartData();
       } else {
         print('Failed');
@@ -126,6 +144,19 @@ class CartControllerTemp extends CartController {
       }
     }
     update();
+  }
+
+  add(int i, int id) {
+    i++;
+    update();
+    addCart(id.toString());
+  }
+
+  remove(int i, int id) {
+    i--;
+    update();
+
+    removeCart(id.toString());
   }
 
   double calculateTotal(cartCal) {
@@ -163,21 +194,20 @@ class CartControllerTemp extends CartController {
 
     if (StatutsRequest.success == statutsRequest) {
       if (response['status'] == "success") {
-        Get.rawSnackbar(
+        showAppToast(
           title: "Coupon",
           message: "Coupon applied successfully",
-          snackPosition: SnackPosition.TOP,
+          type: ToastificationType.success,
         );
         couponDis = response['coupon']['coupon_discount'];
         appliedCoupon = response['coupon'];
         hasValidCoupon = true;
         couponErrorMessage = null;
       } else {
-        Get.rawSnackbar(
+        showAppToast(
           title: "Coupon",
           message: response['message'] ?? "Invalid coupon",
-          backgroundColor: Colors.red,
-          snackPosition: SnackPosition.TOP,
+          type: ToastificationType.error,
         );
         hasValidCoupon = false;
         appliedCoupon = null;
@@ -188,11 +218,10 @@ class CartControllerTemp extends CartController {
       hasValidCoupon = false;
       appliedCoupon = null;
       couponErrorMessage = "Couldn't validate coupon. Please try again.";
-      Get.rawSnackbar(
+      showAppToast(
         title: "Coupon",
         message: couponErrorMessage,
-        backgroundColor: Colors.red,
-        snackPosition: SnackPosition.TOP,
+        type: ToastificationType.error,
       );
     }
     update();

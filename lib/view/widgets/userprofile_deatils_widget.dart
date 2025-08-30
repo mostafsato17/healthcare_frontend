@@ -4,7 +4,7 @@ class UserprofileDeatilsWidget extends StatelessWidget {
   final String categorie;
   final String number;
   final String name;
-  final IconData icon;
+  final String icon;
   // final String
   const UserprofileDeatilsWidget({
     super.key,
@@ -19,7 +19,9 @@ class UserprofileDeatilsWidget extends StatelessWidget {
     return SizedBox(
       child: Column(
         children: [
-          Icon(icon, color: Color(0xff407bff), size: 35),
+          Image.asset(
+            'assets/images/Vector-$icon' /* color: Color(0xff407bff), size: 35*/,
+          ),
           Text(
             name,
             style: TextStyle(

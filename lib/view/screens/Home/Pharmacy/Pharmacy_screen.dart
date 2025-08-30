@@ -14,11 +14,11 @@ import 'package:good_will/view/widgets/Pharmacy_widgets/see_more_widget.dart';
 import 'package:good_will/view/widgets/search_bar_widget.dart';
 
 class PharmacyScreen extends StatelessWidget {
-  const PharmacyScreen({super.key});
+  const PharmacyScreen({super.key}); 
 
   @override
   Widget build(BuildContext context) {
-    Get.put(PharmacyControllerTemp());
+    Get.put(PharmacyControllerTemp()); 
     CartControllerTemp cartController = Get.put(CartControllerTemp());
     return Scaffold(
       backgroundColor: Colors.white,
@@ -64,12 +64,12 @@ class PharmacyScreen extends StatelessWidget {
             ),
           ),
           SizedBox(height: 20),
-
+ 
           Container(
             padding: EdgeInsets.symmetric(horizontal: 30),
             width: GetWidth,
             height: 165,
-            child: GetBuilder<PharmacyControllerTemp>(
+            child: GetBuilder<PharmacyControllerTemp>( 
               builder: (controller) {
                 int displayCount =
                     controller.products.length > 5

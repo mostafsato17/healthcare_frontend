@@ -32,11 +32,16 @@ class applinks {
   // Favorite routes
   static const String addFavorite = '$baseUrl/favorite/addFavorite';
   static const String removeFavorite = '$baseUrl/favorite/removeFavorite';
+  static const String favoriteProductAddOrRmv =
+      '$baseUrl/favorite/favoriteProduct';
+  // static const String removeProductFavorite =
+      // '$baseUrl/favorite/removeFavoriteProduct';
   static const String getFavorites = '$baseUrl/favorite/getFavorite';
   static const String checkFavorite = '$baseUrl/favorite/checkFavorite';
 
   // Cart routes
   static const String addCart = '$baseUrl/cart/addCart';
+  static const String productQuantity = '$baseUrl/cart/productQuantity';
   static const String removeCart = '$baseUrl/cart/removeCart';
   static const String getCart = '$baseUrl/cart/getCart';
   static const String checkoutCart = '$baseUrl/cart/checkoutCart';
@@ -45,13 +50,16 @@ class applinks {
   // search routes
 
   static const String searching = '$baseUrl/search/search';
-  static const String productSearch = '$baseUrl/search/productsSearch'; 
+  static const String productSearch = '$baseUrl/search/productsSearch';
 
   // pharmacy routes
+
   // static const String addProduct = '$baseUrl/product/addProduct';
   static const String getAllProducts = '$baseUrl/product/getAllProducts';
   static const String getSaleProducts = '$baseUrl/product/getSaleProducts';
   static const String getOnSaleProducts = '$baseUrl/product/getOnSaleProducts';
+  static const String favoriteProduct = '$baseUrl/product/favoriteProduct';
+
   // static const String addCoupon = '$baseUrl/coupon/addCoupon';
   static const String getCoupon = '$baseUrl/coupon/getCoupon';
   static const String findCoupon = '$baseUrl/coupon/findCoupon';

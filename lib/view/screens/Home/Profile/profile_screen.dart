@@ -3,7 +3,10 @@ import 'package:get/get.dart';
 import 'package:good_will/Controller/screenController/profile_controller.dart';
 import 'package:good_will/Core/Constant/Dimensions.dart';
 import 'package:good_will/Core/Shared/appbar_with_name.dart';
+import 'package:good_will/view/screens/Home/Profile/Payment_method_screen.dart';
 import 'package:good_will/view/screens/Home/Profile/edit_profile_screen.dart';
+import 'package:good_will/view/screens/Home/Profile/faq_screen.dart';
+import 'package:good_will/view/screens/Home/Profile/my_saved_screen.dart';
 import 'package:good_will/view/screens/onboarding/onboarding_screen.dart';
 import 'package:good_will/view/widgets/userprofile_deatils_widget.dart';
 import 'package:good_will/view/widgets/userprofile_longcard.dart';
@@ -44,9 +47,7 @@ class ProfileScreen extends StatelessWidget {
                   SizedBox(height: 30),
                   CircleAvatar(
                     radius: 40,
-                    backgroundImage:
-               
-                    NetworkImage(
+                    backgroundImage: NetworkImage(
                       'http://10.0.2.2:8000/storage/${controller.image}',
                     ),
                   ),
@@ -63,21 +64,21 @@ class ProfileScreen extends StatelessWidget {
                         categorie: 'bpm',
                         number: controller.heart.toString(),
                         name: 'Heart rate',
-                        icon: Icons.favorite,
+                        icon: '1.png',
                       ),
                       Container(height: 44, width: 1, color: Color(0xffE6EEFB)),
                       UserprofileDeatilsWidget(
                         categorie: 'cal',
                         number: controller.caleories.toString(),
                         name: 'Calories',
-                        icon: Icons.local_fire_department,
+                        icon: '3.png',
                       ),
                       Container(height: 44, width: 1, color: Color(0xffE6EEFB)),
                       UserprofileDeatilsWidget(
                         categorie: 'lbs',
                         number: controller.weight.toString(),
                         name: 'Weight',
-                        icon: Icons.fitness_center,
+                        icon: '2.png',
                       ),
                     ],
                   ),
@@ -89,6 +90,7 @@ class ProfileScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
                         UserprofileLongcard(
+                          onTap: () => Get.to(MySavedScreen()),
                           icon: Icons.favorite_outline,
                           name: 'My Saved',
                         ),
@@ -107,6 +109,7 @@ class ProfileScreen extends StatelessWidget {
                           color: Color(0xffE6EEFB),
                         ),
                         UserprofileLongcard(
+                          onTap: () => Get.to(PaymentMethodScreen()),
                           icon: Icons.payment_outlined,
                           name: 'Payment Method',
                         ),
@@ -116,6 +119,7 @@ class ProfileScreen extends StatelessWidget {
                           color: Color(0xffE6EEFB),
                         ),
                         UserprofileLongcard(
+                          onTap: () => Get.to(FAQPage()),
                           icon: Icons.help_outline,
                           name: 'FAQs',
                         ),

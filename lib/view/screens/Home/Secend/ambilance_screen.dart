@@ -1,76 +1,24 @@
-import 'dart:developer';
+import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_map/flutter_map.dart';
-import 'package:get/get.dart';
 import 'package:good_will/Core/Shared/appbar_with_name.dart';
-import 'package:good_will/view/screens/Home/Secend/home_screen.dart';
-import 'package:latlong2/latlong.dart';
-import 'package:location/location.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 
-class AmbilanceScreen extends StatefulWidget {
+class AmbilanceScreen extends StatelessWidget {
   const AmbilanceScreen({super.key});
 
   @override
-  State<AmbilanceScreen> createState() => _AmbilanceScreenState();
-}
-
-class _AmbilanceScreenState extends State<AmbilanceScreen> {
-  MapController mapController = MapController();
-  Location location = Location();
-  bool _serviceEnable = false;
-  PermissionStatus? _permissionGranted;
-  LocationData? _locationData;
-
-  @override
-  void initState() {
-    initLocation();
-    super.initState();
-  }
-
-  initLocation() async {
-    _serviceEnable = await location.serviceEnabled();
-    if (!_serviceEnable) {
-      _serviceEnable = await location.requestService();
-      if (!_serviceEnable) {
-        return;
-      }
-    }
-    _permissionGranted = await location.hasPermission();
-    if (_permissionGranted == PermissionStatus.denied) {
-      _permissionGranted = await location.requestPermission();
-      if (_permissionGranted != PermissionStatus.granted) {
-        return;
-      }
-    }
-    _locationData = await location.getLocation();
-    setState(() {
-      log(_locationData.toString());
-      mapController.move(
-        LatLng(_locationData?.latitude ?? 0, _locationData?.longitude ?? 0),
-        16,
-      );
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) {//continue later https://www.youtube.com/watch?v=B9hsWOCXb_o&ab_channel=TheFlutterWay
+    final Completer<GoogleMapController> _controller = Completer();
+    const LatLng sourceLocation = LatLng(37.33500926, -122.03272188);
+    const LatLng destination = LatLng(37.33429383, -122.06600055);
     return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppbarWithName(name: 'Ambilance'),
-      body: Stack(
-        children: [
-          FlutterMap(
-            mapController: mapController,
-            options: MapOptions(initialZoom: 5),
-            children: [
-              TileLayer(
-                urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                userAgentPackageName: 'com.example.app',
-              ),
-            ],
-          ),
-        ],
+      appBar: AppbarWithName(name: "Test"),
+      body: GoogleMap(
+        initialCameraPosition: CameraPosition(
+          target: sourceLocation,
+          zoom: 14.5,
+        ),
       ),
     );
   }

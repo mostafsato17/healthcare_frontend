@@ -52,7 +52,7 @@ class ReportsScreen extends StatelessWidget {
                           ),
                         ],
                       ),
-                      SizedBox(width: 20),
+                      SizedBox(width: 15),
                       Lottie.asset(
                         'assets/lotties/X3aJMfDAkr.json',
                         height: 150,
@@ -74,7 +74,7 @@ class ReportsScreen extends StatelessWidget {
                     ),
                     child: Padding(
                       padding: EdgeInsets.all(20),
-                      child: Column( 
+                      child: Column(
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
 
                         crossAxisAlignment: CrossAxisAlignment.start,

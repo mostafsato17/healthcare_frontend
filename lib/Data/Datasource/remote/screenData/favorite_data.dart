@@ -45,6 +45,24 @@ class FavoriteData extends GetxController {
     return response;
   }
 
+  productfavorite(String userid, String productId) async {
+    var response = await crud.postData(applinks.favoriteProductAddOrRmv, {
+      "user_id": userid,
+      "product_id": productId,
+    });
+    // return response.fold((l) => l, (r) => r);
+    return response;
+  }
+
+  // removeproductfavorite(String userid, String productId) async {
+  //   var response = await crud.postData(applinks.removeProductFavorite, {
+  //     "user_id": userid,
+  //     "product_id": productId,
+  //   });
+  //   // return response.fold((l) => l, (r) => r);
+  //   return response;
+  // }
+
   ShowArticlesFavorite(String userId) async {
     var response = await crud.postData(applinks.showArticlesFavorites, {
       "id": userId,

@@ -40,7 +40,7 @@ class TopDoctorsScreen extends StatelessWidget {
                     spec: controller.topDoctors[index]['specialty'],
                     rating: controller.topDoctors[index]['rating'],
                     location: controller.topDoctors[index]['location'],
-                    image: 'assets/images/5b69b8e2b7ae340f2b71022f77a55de8.jpg',
+                    image: controller.topDoctors[index]['doctor_photo'],
                   ),
                 );
               },

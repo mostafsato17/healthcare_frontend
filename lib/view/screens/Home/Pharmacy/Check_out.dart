@@ -35,10 +35,10 @@ class CheckOut extends StatelessWidget {
                 controller.calculateTax(
                   controller.calculateTotal(controller.cart),
                 );
-
+ 
             return ListView(
               children: [
-                SizedBox(height: 15),
+                SizedBox(height: 15), 
                 ListView.builder(
                   shrinkWrap: true,
                   physics: NeverScrollableScrollPhysics(),
@@ -65,6 +65,7 @@ class CheckOut extends StatelessWidget {
                           () => controller.garbageIcon(
                             controller.cart[index]['product']['id'].toString(),
                           ),
+                      image: controller.cart[index]['product']['product_photo'],
                     );
                   },
                 ),

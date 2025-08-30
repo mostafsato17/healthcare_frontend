@@ -40,9 +40,7 @@ class AllArticalsScreen extends StatelessWidget {
                   child: ArticaleCardWidget(
                     title: controller.articels[index].title!,
                     date: controller.articels[index].createdAt!.split('T')[0],
-
                     image: controller.articels[index].articlePhoto!,
-
                     icon: GetBuilder<FavoriteControllerTemp>(
                       builder: (controller) {
                         return Align(

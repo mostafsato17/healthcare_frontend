@@ -10,7 +10,7 @@ import 'package:good_will/view/screens/Home/Secend/searchPage.dart';
 import 'package:good_will/view/screens/Home/Secend/top_doctors_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-abstract class HomeArticleController extends GetxController { 
+abstract class HomeArticleController extends GetxController {
   goToTopDoctor();
   goToPharmacy();
   goToAmbulance();
@@ -83,7 +83,7 @@ class HomeArticleControllerTemp extends HomeArticleController {
 
   checkchange(val) {
     if (val == "") {
-      statutsRequest = StatutsRequest.none; 
+      statutsRequest = StatutsRequest.none;
       isSearch = false;
     }
     update();

@@ -124,17 +124,17 @@ class HomePage extends StatelessWidget {
                             children: [
                               HomeCircularWidget(
                                 name: 'Top Doctors',
-                                icon: Icons.dock_outlined,
+                                icon: 'Doctor.png',
                                 onTap: () => controller.goToTopDoctor(),
                               ),
                               HomeCircularWidget(
                                 name: 'Pharmacy',
-                                icon: Icons.local_pharmacy,
+                                icon: 'oie_PPK8c8ukaide.png',
                                 onTap: () => controller.goToPharmacy(),
-                              ),
+                              ), 
                               HomeCircularWidget(
                                 name: 'Ambulance',
-                                icon: Icons.album_outlined,
+                                icon: 'oie_QWXU1LHmWtSc.png',
                                 onTap: () => controller.goToAmbulance(),
                               ),
                             ],

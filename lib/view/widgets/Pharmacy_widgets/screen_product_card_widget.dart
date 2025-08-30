@@ -16,7 +16,11 @@ class ScreenPopularProductCardWidget extends GetView<PharmacyControllerTemp> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () => controller.goToPageProductDetails(productModel),
+      onTap:
+          () => controller.getQuantitytData(
+            productModel.id.toString(),
+            productModel,
+          ),
       child: Container(
         padding: EdgeInsets.all(7.5),
         height: 165,
@@ -32,8 +36,23 @@ class ScreenPopularProductCardWidget extends GetView<PharmacyControllerTemp> {
             SizedBox(height: 10),
             Align(
               alignment: Alignment.center,
-              child: Image.asset(
-                'assets/images/ef58faa9a71e47e02e217bca7aa11595.png',
+              child: Image.network(
+                productModel.productPhoto!,
+                width: 50,
+                loadingBuilder: (context, child, loadingProgress) {
+                  if (loadingProgress == null) return child;
+                  return SizedBox(
+                    width: 55,
+                    height: 53,
+                    child: Center(
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
+                  );
+                },
+                errorBuilder: (context, error, stackTrace) {
+                  return Icon(Icons.broken_image, size: 55);
+                },
+                // 'assets/images/ef58faa9a71e47e02e217bca7aa11595.png',
               ),
             ),
             Spacer(),
@@ -91,7 +110,11 @@ class ScreenOnSaleProductCardWidget extends GetView<PharmacyControllerTemp> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () => controller.goToPageProductDetails(productModel),
+      onTap:
+          () => controller.getQuantitytData(
+            productModel.id.toString(),
+            productModel,
+          ),
       child: Container(
         padding: EdgeInsets.all(7.5),
         height: 165,
@@ -107,8 +130,24 @@ class ScreenOnSaleProductCardWidget extends GetView<PharmacyControllerTemp> {
             SizedBox(height: 10),
             Align(
               alignment: Alignment.center,
-              child: Image.asset(
-                'assets/images/ef58faa9a71e47e02e217bca7aa11595.png',
+              child: Image.network(
+                productModel.productPhoto!,
+                width: 50,
+
+                loadingBuilder: (context, child, loadingProgress) {
+                  if (loadingProgress == null) return child;
+                  return SizedBox(
+                    width: 55,
+                    height: 53,
+                    child: Center(
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
+                  );
+                },
+                errorBuilder: (context, error, stackTrace) {
+                  return Icon(Icons.broken_image, size: 55);
+                },
+                // 'assets/images/ef58faa9a71e47e02e217bca7aa11595.png',
               ),
             ),
             Spacer(),

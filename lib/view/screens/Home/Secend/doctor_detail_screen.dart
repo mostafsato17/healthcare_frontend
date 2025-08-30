@@ -35,12 +35,25 @@ class DoctorDetailScreen extends StatelessWidget {
                   children: [
                     ClipRRect(
                       borderRadius: BorderRadius.circular(10),
-                      child: Image.asset(
-                        'assets/images/5b69b8e2b7ae340f2b71022f77a55de8.jpg',
 
+                      child: Image.network(
+                        controller.doctorDetails[0]['doctor_photo'],
                         width: 100,
                         height: 100,
                         fit: BoxFit.cover,
+                        loadingBuilder: (context, child, loadingProgress) {
+                          if (loadingProgress == null) return child;
+                          return SizedBox(
+                            width: 55,
+                            height: 53,
+                            child: Center(
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            ),
+                          );
+                        },
+                        errorBuilder: (context, error, stackTrace) {
+                          return Icon(Icons.broken_image, size: 55);
+                        },
                       ),
                     ),
                     SizedBox(width: 20),
@@ -77,8 +90,7 @@ class DoctorDetailScreen extends StatelessWidget {
                               Icon(Icons.star, color: Appcolor.Blue, size: 15),
                               Text(
                                 controller.doctorDetails[0]['rating']
-                                    .toString(),
-
+                                    .toStringAsFixed(1),
                                 style: TextStyle(
                                   color: Appcolor.Blue,
                                   fontWeight: FontWeight.bold,

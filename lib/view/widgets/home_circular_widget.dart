@@ -4,7 +4,7 @@ import 'package:get/get_navigation/src/snackbar/snackbar.dart';
 class HomeCircularWidget extends StatelessWidget {
   final Function()? onTap;
   final String name;
-  final IconData icon;
+  final String icon;
   const HomeCircularWidget({
     super.key,
     required this.name,
@@ -29,7 +29,8 @@ class HomeCircularWidget extends StatelessWidget {
             ),
             child: Align(
               alignment: Alignment.center,
-              child: Icon(icon, color: Colors.white),
+              child: Image.asset('assets/images/$icon',height: 35,),
+              // child: Icon(icon, color: Colors.white),
             ),
           ),
           Text(name, style: TextStyle()),

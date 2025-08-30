@@ -13,6 +13,14 @@ class CartData extends GetxController {
     // return response.fold((l) => l, (r) => r);
     return response;
   }
+  productQuantity(String userid, String productId) async {
+    var response = await crud.postData(applinks.productQuantity, {
+      "user_id": userid,
+      "product_id": productId,
+    });
+    // return response.fold((l) => l, (r) => r);
+    return response;
+  }
 
   removeCart(String userid, String productId) async {
     var response = await crud.postData(applinks.removeCart, {
@@ -50,5 +58,5 @@ class CartData extends GetxController {
       "orderPriceTotal": orderPriceTotal,
     });
     return response;
-  }
+  } 
 }
