@@ -35,7 +35,7 @@ class applinks {
   static const String favoriteProductAddOrRmv =
       '$baseUrl/favorite/favoriteProduct';
   // static const String removeProductFavorite =
-      // '$baseUrl/favorite/removeFavoriteProduct';
+  // '$baseUrl/favorite/removeFavoriteProduct';
   static const String getFavorites = '$baseUrl/favorite/getFavorite';
   static const String checkFavorite = '$baseUrl/favorite/checkFavorite';
 
@@ -46,7 +46,7 @@ class applinks {
   static const String getCart = '$baseUrl/cart/getCart';
   static const String checkoutCart = '$baseUrl/cart/checkoutCart';
   static const String garbageIcon = '$baseUrl/cart/garbageIcon';
-
+ 
   // search routes
 
   static const String searching = '$baseUrl/search/search';
@@ -63,6 +63,14 @@ class applinks {
   // static const String addCoupon = '$baseUrl/coupon/addCoupon';
   static const String getCoupon = '$baseUrl/coupon/getCoupon';
   static const String findCoupon = '$baseUrl/coupon/findCoupon';
+
+  // Appointment routes
+
+  static const String addAppointment = '$baseUrl/appointments/bookAppointment';
+  static const String showAppointment =
+      '$baseUrl/appointments/getDoctorAppointments';
+  static const String showNotificationAppointment =
+      '$baseUrl/appointments/getNotification';
 
   /// not works =================================
   // static const String test3 =

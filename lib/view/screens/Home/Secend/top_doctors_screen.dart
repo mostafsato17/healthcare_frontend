@@ -30,10 +30,21 @@ class TopDoctorsScreen extends StatelessWidget {
               itemBuilder: (context, index) {
                 return GestureDetector(
                   onTap: () {
+                    print(controller.topDoctors[index]['id'].toString());
+                    print("---------------------------------");
+                    controllerDeatils.loadDoctorDetails(
+                      controller.topDoctors[index]['id'].toString(),
+                    );
+                    print(controller.topDoctors[index]['id'].toString());
+                    print("---------------------------------");
                     controllerDeatils.getData(
                       controller.topDoctors[index]['id'].toString(),
                     );
-                    Get.to(DoctorDetailScreen());
+                    Get.to(
+                      DoctorDetailScreen(
+                        doctorId: controller.topDoctors[index]['id'],
+                      ),
+                    );
                   },
                   child: DoctorCardWidget(
                     name: controller.topDoctors[index]['doctor_name'],

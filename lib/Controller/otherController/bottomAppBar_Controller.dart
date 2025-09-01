@@ -9,7 +9,7 @@ abstract class BottomappbarController extends GetxController {
   changepage(int value);
 }
 
-class BottomappbarControllertemp extends BottomappbarController { 
+class BottomappbarControllertemp extends BottomappbarController {
   int current = 0;
 
   List<Widget> pages = [

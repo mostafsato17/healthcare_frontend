@@ -19,7 +19,7 @@ class FavoriteControllerTemp extends FavoriteController {
   void onInit() {
     checkArticlesdata();
     super.onInit();
-  }
+  } 
 
   checkArticlesdata() async {
     statutsRequest = StatutsRequest.loading;
@@ -42,7 +42,7 @@ class FavoriteControllerTemp extends FavoriteController {
     }
     update();
   }
-
+ 
   addfavorite(String articleId) async {
     statutsRequest = StatutsRequest.loading;
     final prefs = await SharedPreferences.getInstance();

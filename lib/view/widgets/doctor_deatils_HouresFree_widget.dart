@@ -1,50 +1,39 @@
 import 'package:flutter/material.dart';
 import 'package:good_will/Core/Constant/appcolor.dart';
 
-class DoctorDeatilsHouresfreeWidget extends StatelessWidget {
-  const DoctorDeatilsHouresfreeWidget({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Wrap(
-      spacing: 12,
-      runSpacing: 12,
-      children: [
-        TimeSlot(time: '09:00 AM'),
-        TimeSlot(time: '10:00 AM'),
-        TimeSlot(time: '11:00 AM'),
-        TimeSlot(time: '01:00 PM'),
-        TimeSlot(time: '02:00 PM', isSelected: true),
-        TimeSlot(time: '03:00 PM'),
-        TimeSlot(time: '04:00 PM'),
-        TimeSlot(time: '07:00 PM'),
-        TimeSlot(time: '08:00 PM'),
-      ],
-    );
-  }
-}
-
-class TimeSlot extends StatelessWidget {
+class TimeSlotWidget extends StatelessWidget {
   final String time;
   final bool isSelected;
+  final bool isLocked;
 
-  const TimeSlot({Key? key, required this.time, this.isSelected = false})
-    : super(key: key);
+  const TimeSlotWidget({
+    Key? key,
+    required this.time,
+    this.isSelected = false,
+    this.isLocked = false,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
-        color: isSelected ? Appcolor.Blue : Colors.grey[50],
-        borderRadius: BorderRadius.circular(8),
-        border: isSelected ? null : Border.all(color: Colors.grey[300]!),
+        color: isSelected ? Appcolor.Blue : Colors.white,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(
+          color: isSelected ? Appcolor.Blue : Appcolor.IightBlue,
+          width: 1.5,
+        ),
       ),
       child: Text(
         time,
         style: TextStyle(
           fontSize: 14,
-          color: isSelected ? Colors.white : Colors.grey[600],
+          fontWeight: FontWeight.w600,
+          color:
+              isLocked
+                  ? Appcolor.IightBlue
+                  : (isSelected ? Colors.white : Colors.black),
         ),
       ),
     );

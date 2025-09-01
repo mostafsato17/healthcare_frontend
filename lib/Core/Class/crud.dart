@@ -28,8 +28,15 @@ class Crud {
 
   postData(String url, Map data) async {
     try {
-      var response = await http.post(Uri.parse(url), body: data);
-      if (response.statusCode == 200) {
+      var response = await http.post(
+        Uri.parse(url), 
+        body: data,
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+          'Accept': 'application/json',
+        },
+      );
+      if (response.statusCode == 200 || response.statusCode == 201) {
         var responsebody = jsonDecode(response.body);
         return responsebody;
       } else {

@@ -31,8 +31,8 @@ class AllArticalsScreen extends StatelessWidget {
       ),
       body: GetBuilder<HomeArticleControllerTemp>(
         builder: (controller) {
-          return Padding(
-            padding: EdgeInsets.all(10),
+          return Padding( 
+            padding: EdgeInsets.all(10), 
             child: ListView.builder(
               itemCount: controller.articels.length,
               itemBuilder: (context, index) {

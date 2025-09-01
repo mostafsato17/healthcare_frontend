@@ -13,7 +13,7 @@ class AmbilanceScreen extends StatelessWidget {
     const LatLng sourceLocation = LatLng(37.33500926, -122.03272188);
     const LatLng destination = LatLng(37.33429383, -122.06600055);
     return Scaffold(
-      appBar: AppbarWithName(name: "Test"),
+      appBar: AppbarWithName(name: "Ambilance"),
       body: GoogleMap(
         initialCameraPosition: CameraPosition(
           target: sourceLocation,

@@ -47,7 +47,11 @@ class Searchpage extends StatelessWidget {
                             controllerDeatils.getData(
                               controller.searchDoctors[index]['id'].toString(),
                             );
-                            Get.to(const DoctorDetailScreen());
+                            Get.to(
+                               DoctorDetailScreen(
+                                doctorId: controller.searchDoctors[index]['id'],
+                              ),
+                            );
                           },
                           child: DoctorCardWidget(
                             name:
